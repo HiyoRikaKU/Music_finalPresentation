@@ -1,0 +1,16 @@
+# Local development skills and tools
+skills/
+skills/fetch/
+skills/design-style/
+
+# Heavy raw assets
+asset/報告素材/
+
+# Samples and references
+sample/
+
+# Exhibition planning and developer logs
+plan.md
+agents.md
+material.md
+toDeveloper.md

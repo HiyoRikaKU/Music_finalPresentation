@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移動與感動 — 國立鐵道博物館沉浸式展覽</title>
+<meta name="description" content="以音樂與影像重現鐵道承載的時代記憶。Movement and Moments — Navigating Time's Tapestry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ── Design Tokens ── */
+:root {
+  --mm-bg-canvas:    #232529;
+  --mm-bg-primary:   #3a3c40;
+  --mm-bg-deep:      #2e2f33;
+  --mm-bg-void:      #1a1b1e;
+  --mm-bg-surface:   #44474c;
+
+  --mm-gold-warm:    #c5b99a;
+  --mm-gold-mid:     #a89470;
+  --mm-poster-gold:  #c8a03c;
+  --mm-metal-light:  #d8d6d0;
+
+  --mm-text-primary:   #f0ede8;
+  --mm-text-secondary: #b8b4ac;
+  --mm-text-muted:     #807c74;
+
+  --mm-font-display: 'Noto Serif TC', serif;
+  --mm-font-heading: 'Cormorant Garamond', Georgia, serif;
+  --mm-font-body:    'Noto Sans TC', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--mm-bg-canvas);
+  color: var(--mm-text-primary);
+}
+
+/* ── Scroll Container ── */
+.mm-container {
+  width: 100%; height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+.mm-section {
+  width: 100%;
+  height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mm-bg-canvas);
+}
+
+.mm-scene-label {
+  font-family: var(--mm-font-heading);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--mm-text-muted);
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+/* ═══════════════════════
+   SCENE 0 — 啟程
+   Reference: IMG_8509 / IMG_8510 exhibition wall
+   ═══════════════════════ */
+
+#scene-0 {
+  background: var(--mm-bg-primary); /* #3a3c40 — 展牆深灰 */
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+/* 4-column grid matching museum wall:
+   [text area] [window] [spacer] [vertical title] */
+.s0-layout {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 480px 40px 110px;
+  grid-template-rows: 1fr 60px;
+  position: relative;
+}
+
+/* ── Left text block (museum exhibition panel) ── */
+.s0-text-block {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 48px 48px 68px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* MOVEMENT AND MOMENTS — spaced uppercase serif */
+.s0-en-main {
+  font-family: var(--mm-font-heading);
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mm-text-primary);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+/* Navigating Time's Tapestry — italic */
+.s0-en-sub {
+  font-family: var(--mm-font-heading);
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--mm-text-secondary);
+  margin-bottom: 28px;
+}
+
+/* 鐵　道　上　的　文　化　與　記　憶 — wide spacing */
+.s0-zh-sub {
+  font-family: var(--mm-font-display);
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-weight: 300;
+  letter-spacing: 0.32em;
+  color: var(--mm-text-secondary);
+  margin-bottom: 52px;
+}
+
+/* Divider line */
+.s0-divider {
+  width: 32px;
+  height: 1px;
+  background: var(--mm-gold-mid);
+  margin-bottom: 40px;
+  opacity: 0.6;
+}
+
+/* Body text — two columns like IMG_8510 */
+.s0-body-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.s0-body-col p {
+  font-family: var(--mm-font-body);
+  font-size: clamp(9px, 0.75vw, 11.5px);
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: var(--mm-text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Center: train window ── */
+.s0-window-col {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.train-window-hardware {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+/* Metal outer frame */
+.metal-outer-frame {
+  padding: 14px;
+  border-radius: 52px;
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,0.18) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(0,0,0,0.28) 100%
+    ),
+    conic-gradient(from 270deg,
+      #b0aea8 0deg,  #d8d6d0 40deg,
+      #f0eeea 75deg, #e8e6e0 90deg,
+      #d0cec8 110deg,#a8a6a0 160deg,
+      #787672 180deg,#686664 200deg,
+      #787672 220deg,#a8a6a0 260deg,
+      #d0cec8 290deg,#e8e6e0 310deg,
+      #d8d6d0 340deg,#b0aea8 360deg
+    );
+  box-shadow:
+    inset 0  2px  4px rgba(255,255,255,0.30),
+    inset 0 -2px  5px rgba(0,0,0,0.45),
+    inset  2px 0  3px rgba(255,255,255,0.12),
+    inset -2px 0  3px rgba(0,0,0,0.30),
+    0  8px 32px rgba(0,0,0,0.65),
+    0  2px  8px rgba(0,0,0,0.40),
+    0  0    0 1px rgba(255,255,255,0.06);
+}
+
+.rubber-gasket-outer {
+  padding: 5px;
+  border-radius: 40px;
+  background: radial-gradient(ellipse 80% 50% at 50% 30%,
+    #2a2b2e 0%, #18191b 45%, #0e0f10 100%);
+  box-shadow:
+    inset 0  2px 5px rgba(0,0,0,0.90),
+    inset 0 -1px 3px rgba(255,255,255,0.04),
+    0 1px 2px rgba(255,255,255,0.05);
+}
+
+.rubber-gasket-inner {
+  padding: 6px;
+  border-radius: 35px;
+  background: radial-gradient(ellipse 70% 45% at 50% 25%,
+    #1c1d1f 0%, #0c0d0e 60%, #060708 100%);
+  box-shadow:
+    inset 0  3px 8px rgba(0,0,0,0.95),
+    inset 0 -1px 2px rgba(255,255,255,0.03),
+    0 1px 1px rgba(255,255,255,0.04);
+}
+
+.window-glass-content {
+  width: clamp(240px, 28vw, 420px);
+  height: clamp(148px, 17.5vw, 262px);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.65),
+    inset 0 2px  6px rgba(0,0,0,0.50);
+}
+
+/* Glass glare */
+.window-glass-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.04) 22%,
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Video (shown when loaded) */
+.mm-window-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+/* Static landscape fallback — no animation */
+.window-fallback {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Matches the green luminous look in IMG_8509 */
+  background: linear-gradient(to bottom,
+    #a8e870 0%,
+    #70d840 25%,
+    #40b820 55%,
+    #2a8810 80%,
+    #1a6008 100%
+  );
+  overflow: hidden;
+}
+
+/* Subtle static glow bands — no animation */
+.window-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 35% at 50% 30%,
+      rgba(200,255,160,0.45) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 25% at 30% 55%,
+      rgba(160,230,100,0.20) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Right spacer ── */
+.s0-spacer {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* ── Far right: vertical CJK big title ── */
+.s0-vert-title {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  border-left: 1px solid rgba(255,255,255,0.07);
+  gap: 4px;
+  opacity: 0;
+}
+
+.s0-vert-char {
+  font-family: var(--mm-font-display);
+  font-size: clamp(36px, 4.2vw, 62px);
+  font-weight: 400;
+  color: var(--mm-text-primary);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  display: block;
+}
+
+.s0-vert-char-inner {
+  display: block;
+  transform: translateY(105%);
+}
+
+/* Vertical line below characters */
+.s0-vert-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--mm-gold-mid), transparent);
+  margin-top: 12px;
+  opacity: 0.5;
+}
+
+/* ── Bottom: scroll hint ── */
+.s0-scroll-hint {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+}
+
+.s0-scroll-hint span {
+  font-family: var(--mm-font-body);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--mm-text-muted);
+  text-transform: uppercase;
+}
+
+.s0-scroll-bar {
+  width: 36px;
+  height: 1px;
+  background: var(--mm-gold-mid);
+  opacity: 0.5;
+}
+
+/* ── Dot Navigation ── */
+.mm-dot-nav {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mm-text-muted);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: background 0.3s, transform 0.3s;
+  position: relative;
+}
+
+.mm-dot:hover,
+.mm-dot.active {
+  background: var(--mm-gold-warm);
+  transform: scale(1.6);
+}
+
+.mm-dot[data-label]:hover::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--mm-font-body);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--mm-text-secondary);
+  background: var(--mm-bg-void);
+  padding: 2px 7px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s0-vert-char-inner { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="mm-dot-nav" id="dotNav" aria-label="場景導覽"></nav>
+
+<div class="mm-container" id="mmContainer">
+
+  <!-- ── Scene 0 : Entry ── -->
+  <section class="mm-section" id="scene-0">
+    <div class="s0-layout">
+
+      <!-- Left: exhibition text panel -->
+      <div class="s0-text-block" id="s0Text">
+        <p class="s0-en-main">Movement and Moments</p>
+        <p class="s0-en-sub">Navigating Time's Tapestry</p>
+        <p class="s0-zh-sub">鐵　道　上　的　文　化　與　記　憶</p>
+        <div class="s0-divider"></div>
+        <div class="s0-body-cols">
+          <div class="s0-body-col">
+            <p>誕生於工業革命時代的鐵道，經過二百年的發展，猶如現代的國際網路，已經密集地覆蓋地表。火車披星戴月地穿過高山和平地，連接城市和鄉村，服務仕紳名流和平民百姓，透過鐵道移動，拉近光讓兩端的時空距離，進而改變現代社會的樣貌。</p>
+            <p>1825年，世界第一條以客貨運做為營業用的鐵道在英國問世，一甲子後的1887年，臺灣開始興建第一條城際間鐵路。在我們熟悉的土地上，每一條鐵道都在訴說一個地方獨有的故事。一百多年來，鐵道的發展見證了臺灣歷經不同政權、經濟轉型及城鄉差距等變化，帶來多元又廣泛的影響。</p>
+          </div>
+          <div class="s0-body-col">
+            <p>Developed during the Industrial Revolution, railways have flourished over the past two centuries into a dense, steel network covering the surface of Earth. Trains traverse mountains and plains, day and night, connecting cities and rural areas, serving both the gentry and the common folk.</p>
+            <p>In 1825, the world's first commercial railway was unveiled in England. Fast-forward sixty years, in 1887, Taiwan began constructing its first intercity railway. Every railway tells a unique story in this land we know so well. Over the past century, the evolution of railways parallels the political regimes, economic transformations and urban-rural disparities that Taiwan has endured.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: train window -->
+      <div class="s0-window-col">
+        <div class="train-window-hardware" id="trainWindow">
+          <div class="metal-outer-frame">
+            <div class="rubber-gasket-outer">
+              <div class="rubber-gasket-inner">
+                <div class="window-glass-content">
+                  <video class="mm-window-video" id="windowVideo"
+                         autoplay muted loop playsinline>
+                    <source src="asset/video/window_scenery.mp4" type="video/mp4">
+                  </video>
+                  <div class="window-fallback" id="windowFallback"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacer -->
+      <div class="s0-spacer"></div>
+
+      <!-- Far right: vertical CJK title + line -->
+      <div class="s0-vert-title" id="s0VertTitle">
+        <span class="s0-vert-char"><span class="s0-vert-char-inner">移</span></span>
+        <span class="s0-vert-char"><span class="s0-vert-char-inner">動</span></span>
+        <span class="s0-vert-char"><span class="s0-vert-char-inner">與</span></span>
+        <span class="s0-vert-char"><span class="s0-vert-char-inner">感</span></span>
+        <span class="s0-vert-char"><span class="s0-vert-char-inner">動</span></span>
+        <div class="s0-vert-line"></div>
+      </div>
+
+      <!-- Bottom scroll hint -->
+      <div class="s0-scroll-hint" id="s0ScrollHint">
+        <div class="s0-scroll-bar"></div>
+        <span>向下捲動，列車即將出發</span>
+        <div class="s0-scroll-bar"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scenes 1-20 placeholders -->
+  <section class="mm-section" id="scene-1"><span class="mm-scene-label">Scene 1 — 抵達 Arrival</span></section>
+  <section class="mm-section" id="scene-2"><span class="mm-scene-label">Scene 2 — 廊道 Corridor</span></section>
+  <section class="mm-section" id="scene-3"><span class="mm-scene-label">Scene 3 — 鐵道全圖 Iron Network</span></section>
+  <section class="mm-section" id="scene-4"><span class="mm-scene-label">Scene 4 — 鋼鐵巨獸 Iron Giants</span></section>
+  <section class="mm-section" id="scene-5"><span class="mm-scene-label">Scene 5 — 修復廠 The Workshop</span></section>
+  <section class="mm-section" id="scene-6"><span class="mm-scene-label">Scene 6 — 坑道與蒸汽 Steam and Pits</span></section>
+  <section class="mm-section" id="scene-7"><span class="mm-scene-label">Scene 7 — 勞動遺跡 Labor Traces</span></section>
+  <section class="mm-section" id="scene-8"><span class="mm-scene-label">Scene 8 — 辦公時代 Office Era</span></section>
+  <section class="mm-section" id="scene-9"><span class="mm-scene-label">Scene 9 — 職人精神 Craftsman</span></section>
+  <section class="mm-section" id="scene-10"><span class="mm-scene-label">Scene 10 — 詩人與教師 Poets and Teachers</span></section>
+  <section class="mm-section" id="scene-11"><span class="mm-scene-label">Scene 11 — 草創期 Origins 1887</span></section>
+  <section class="mm-section" id="scene-12"><span class="mm-scene-label">Scene 12 — 全島通車 Island United</span></section>
+  <section class="mm-section" id="scene-13"><span class="mm-scene-label">Scene 13 — 破壞與重生 War and Rebirth</span></section>
+  <section class="mm-section" id="scene-14"><span class="mm-scene-label">Scene 14 — 平面設計美學 Design Heritage</span></section>
+  <section class="mm-section" id="scene-15"><span class="mm-scene-label">Scene 15 — 1980s 記憶 1980s Era</span></section>
+  <section class="mm-section" id="scene-16"><span class="mm-scene-label">Scene 16 — 影像與列車 Cinema and Rail</span></section>
+  <section class="mm-section" id="scene-17"><span class="mm-scene-label">Scene 17 — 鐵道歌謠 Railway Songs</span></section>
+  <section class="mm-section" id="scene-18"><span class="mm-scene-label">Scene 18 — 音符中的鐵道 Music in Motion</span></section>
+  <section class="mm-section" id="scene-19"><span class="mm-scene-label">Scene 19 — 音樂的誕生 My Creation</span></section>
+  <section class="mm-section" id="scene-20"><span class="mm-scene-label">Scene 20 — 終點站 Final Station</span></section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* Video: show when loaded, hide fallback */
+(function() {
+  var video = document.getElementById('windowVideo');
+  var fallback = document.getElementById('windowFallback');
+  if (video) {
+    video.addEventListener('canplay', function() {
+      video.style.display = 'block';
+      fallback.style.display = 'none';
+    });
+  }
+})();
+
+/* Dot nav */
+var scenes = [
+  { id: 'scene-0',  label: '啟程' },   { id: 'scene-1',  label: '抵達' },
+  { id: 'scene-2',  label: '廊道' },   { id: 'scene-3',  label: '鐵道全圖' },
+  { id: 'scene-4',  label: '鋼鐵巨獸' },{ id: 'scene-5',  label: '修復廠' },
+  { id: 'scene-6',  label: '坑道蒸汽' },{ id: 'scene-7',  label: '勞動遺跡' },
+  { id: 'scene-8',  label: '辦公時代' },{ id: 'scene-9',  label: '職人精神' },
+  { id: 'scene-10', label: '詩人教師' },{ id: 'scene-11', label: '草創期' },
+  { id: 'scene-12', label: '全島通車' },{ id: 'scene-13', label: '破壞重生' },
+  { id: 'scene-14', label: '設計美學' },{ id: 'scene-15', label: '1980s' },
+  { id: 'scene-16', label: '影像列車' },{ id: 'scene-17', label: '鐵道歌謠' },
+  { id: 'scene-18', label: '音符鐵道' },{ id: 'scene-19', label: '音樂誕生' },
+  { id: 'scene-20', label: '終點站' }
+];
+
+var nav = document.getElementById('dotNav');
+scenes.forEach(function(s, i) {
+  var btn = document.createElement('button');
+  btn.className = 'mm-dot' + (i === 0 ? ' active' : '');
+  btn.setAttribute('data-label', s.label);
+  btn.setAttribute('aria-label', '前往' + s.label);
+  btn.addEventListener('click', function() {
+    document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
+  });
+  nav.appendChild(btn);
+});
+
+var dots = nav.querySelectorAll('.mm-dot');
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      var idx = scenes.findIndex(function(s) { return s.id === e.target.id; });
+      dots.forEach(function(d) { d.classList.remove('active'); });
+      if (idx >= 0) dots[idx].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+scenes.forEach(function(s) {
+  var el = document.getElementById(s.id);
+  if (el) io.observe(el);
+});
+
+/* Scene 0 entrance animation */
+gsap.set('#s0VertTitle', { opacity: 0 });
+gsap.set('.s0-vert-char-inner', { y: '105%' });
+gsap.set('#s0Text', { opacity: 0, x: -24 });
+gsap.set('#trainWindow', { opacity: 0, scale: 0.85 });
+gsap.set('#s0ScrollHint', { opacity: 0 });
+
+var tl = gsap.timeline({ delay: 0.4 });
+
+tl.to('#trainWindow', {
+  scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out'
+});
+
+tl.to('#s0VertTitle', { opacity: 1, duration: 0.4, ease: 'power2.out' }, '-=1.0');
+tl.to('.s0-vert-char-inner', {
+  y: 0, duration: 0.85, stagger: 0.11, ease: 'expo.out'
+}, '-=0.9');
+
+tl.to('#s0Text', {
+  opacity: 1, x: 0, duration: 0.9, ease: 'power2.out'
+}, '-=0.5');
+
+tl.to('#s0ScrollHint', {
+  opacity: 1, duration: 0.6, ease: 'power2.out'
+}, '-=0.2');
+</script>
+</body>
+</html>
